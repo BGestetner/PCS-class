@@ -18,7 +18,7 @@ createButton.addEventListener('click', () => {
         context.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
         context.fill();
         context.closePath();
-    }, 1);
+    }, 0);
 });
 
     
