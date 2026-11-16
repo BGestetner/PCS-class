@@ -59,18 +59,21 @@ snakeHead.onload = () => {
             context.drawImage(crashIcon, theCanvas.width / 2, theCanvas.height / 2); 
             let timer = 10;
             
-            setInterval(() => {
-                context.fillStyle = 'red';
-                context.font = '32px';
-                const text = `Game Over.
-                    New Game starting in ${timer--}`;
-                context.fillText(text, 50, 100);
-            }, 1000);
+            for (let timer = 10; timer++; timer > 0){
+                setTimeout(() => {
+                    context.fillStyle = 'red';
+                    context.font = '40px Cursive';
+                    const text = `Game Over.New game beginning in ${timer}`;
+                    context.fillText(text, 100, 100);
+                }, 1000);
 
-                context.clearRect(0, 0, theCanvas.width, theCanvas.height)
-                restartGame();
+            };
+                
             
-        
+                setTimeout(()=>{
+                    context.clearRect(0, 0, theCanvas.width, theCanvas.height)
+                    restartGame();
+                }, 10000);
             
            
         }
