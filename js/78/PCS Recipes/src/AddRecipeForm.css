@@ -1,0 +1,15 @@
+form{
+    border:1px solid black;
+    padding: 0.5em;
+    margin:.5em
+}
+label{
+    display:flex;
+    gap:1em;
+    width:60%;
+    margin-bottom:.5em;
+}
+
+label input{
+    flex:1;
+}
