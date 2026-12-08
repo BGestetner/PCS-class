@@ -12,13 +12,13 @@ createButton.addEventListener('click', () => {
     const ball = new Ball(color.value, size.value);
     setInterval(() => {
         ball.movexy();
-        context.clearRect(0, 0, canvas.width, canvas.height);
+        // context.clearRect(0, 0, canvas.width, canvas.height);
         context.beginPath();
         context.fillStyle = ball.color;
         context.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
         context.fill();
         context.closePath();
-    }, 0);
+    }, 10);
 });
 
     
