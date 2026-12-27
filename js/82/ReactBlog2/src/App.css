@@ -1,0 +1,57 @@
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+    padding: 0;
+}
+
+#header {
+    background-color: blanchedalmond;
+    padding: 3%;
+    font-size: 48px;
+    border: 4px solid black;
+
+}
+
+.user-div{
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 10px;
+    margin-right: 15%;
+    margin-left: 15%;
+    width: 70%;
+    background-color: antiquewhite;
+    padding: 2em;
+    box-shadow: 3px 3px 1px 1px;
+
+}
+
+.post{
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 10px;
+    margin-right: 20%;
+    margin-left: 20%;
+    width: 60%;
+    padding: 2em;
+    background-color: antiquewhite;
+    box-shadow: 3px 3px 1px 1px;
+}
+
+.comment{
+    border: 2px solid black;
+    border-radius: 8px;
+    margin: 8px;
+    margin-right: 15%;
+    margin-left: 15%;
+    width: 70%;
+    background-color: antiquewhite;
+
+}
+
+button {
+    font-size: 14px;
+    border-radius: 6px;
+    padding: 3px;
+    padding-left: 10px;
+    padding-right: 10px
+}

@@ -20,6 +20,7 @@ export default function App() {
         const result = await response.json();
         console.log(result);
         setRecipes(result);
+        
   
       }
       catch (e) {

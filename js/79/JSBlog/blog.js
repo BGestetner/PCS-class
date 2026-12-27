@@ -1,34 +1,10 @@
-
-// const users = await fetchData(`https://jsonplaceholder.typicode.com/users`);
-// console.log(users);
-// users.forEach(async(u) => {
-//     console.log(u['id']);
-//     const posts = await fetchData(`https://jsonplaceholder.typicode.com/posts?userId=${u['id']}`);
-//     posts.forEach(async (p) => {
-//         console.log(p['id']);
-//         const postDiv = document.createElement('div');
-//         postDiv.innerHTML = `<h2>${u['username']}</h2><h3>${p['title']}</h3><h4>${p['body']}</h4>`;
-//         const comments = await fetchData(`https://jsonplaceholder.typicode.com/comments?postId=${p['id']}`);
-//         comments.forEach((c) => {
-//             console.log(c);
-//             const commentDiv = document.createElement('div');
-//             commentDiv.innerHTML = `<h3>${c['name']}</h3><h4>${c['body']}</h4>`;
-//             postDiv.appendChild(commentDiv);
-//         });
-//         document.body.appendChild(postDiv);
-//     });
-    
-// });
-
 const userDivs = [];
 let postDivs = [];
-
 
 const userNameHeader = document.createElement('h1');
 userNameHeader.className = 'username-header';
 userNameHeader.style.display = 'none';
 document.body.appendChild(userNameHeader);
-
 
 const backButton = document.createElement('button');
 backButton.innerText = '<- Back';
@@ -36,18 +12,18 @@ backButton.addEventListener('click', handleBackButton);
 backButton.style.display = 'none';
 document.body.appendChild(backButton);
 
-
 const users = await fetchData(`https://jsonplaceholder.typicode.com/users`);
 users.forEach(async (u) => {
+    console.log(u);
     const userDiv = document.createElement('div');
-    userDiv.innerHTML = `<h2>${u['username']}</h2><h3>${u['website']}</h3><h4>${u['company']}</h4>`;
+    userDiv.innerHTML = `<h1>${u.username}</h1><h3>${u.website}</h3><hr/><h2>${u.company['name']}</h2><h3>${u.company['catchPhrase']}</h3><h4>${u.company['bs']}</h4>`;
     userDiv.className='user-div';
     document.body.appendChild(userDiv);
 
 
     const showPostsLink = document.createElement('button');
-    showPostsLink.innerText = 'show posts';
-    showPostsLink.addEventListener('click', () => handleShowPosts(u['id'], u['username']));
+    showPostsLink.innerText = 'Follow';
+    showPostsLink.addEventListener('click', () => handleShowPosts(u.id, u.username));
     userDivs.push(userDiv);
     userDiv.appendChild(showPostsLink);
    
@@ -117,9 +93,6 @@ async function handleShowCommentsButton(postId, postDiv, showCommentsButton) {
            
 
 };
-
-
-
 
 async function fetchData(url) {
     try {
